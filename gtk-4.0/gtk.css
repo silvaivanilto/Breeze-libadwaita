@@ -1,0 +1,1134 @@
+/* ================================================================
+ * CONFIGURAÇÃO LIBADWAITA PARA INTEGRAÇÃO COM KDE PLASMA (BREEZE)
+ * ================================================================ */
+
+/* Este arquivo personaliza a aparência de aplicativos libadwaita para combinar com o tema Breeze do KDE Plasma.
+  
+ * ESTRUTURA DO ARQUIVO:
+ * 1. Importações e Definições de Cores
+ * 2. Variáveis Globais CSS
+ * 3. Regras Globais (arredondamento padrão)
+ * 4. Exceções de Forma (checkboxes, sliders, etc.)
+ * 5. Estilos de Botões
+ * 6. Painéis e Widgets Genéricos
+ * 7. Exclusões (elementos sem borda)
+ * 8. Estilos Condicionais (seleção, hover, etc.)
+ * 9. Switches
+ * 11. DECORAÇÕES DE JANELA E CONTROLES
+ * 12. POPOVERS E MENUS
+ * 13. CORREÇÕES POR APLICATIVO
+ * 14. SIDEBARS (FINAL - maior precedência)
+ * 
+ * NOTA: Por estar no final do arquivo, as regras de sidebar sobrescrevem a regra global de border-radius.
+ */
+
+/* ============================================
+   1. IMPORTAÇÕES
+   ============================================ */
+
+/* Importa as cores do tema Breeze do arquivo colors.css */
+@import 'colors.css';
+
+/* ============================================
+   2. DEFINIÇÕES DE CORES (@define-color)
+   ============================================
+
+   Sintaxe GTK: @define-color nome_cor valor;
+   Uso: @nome_cor (ex: @borders, @accent_color)
+   
+   Estas cores mapeiam as cores do Breeze para variáveis GTK.
+*/
+
+/* --- Cores Principais da Interface --- */
+@define-color borders @borders_breeze;
+@define-color unfocused_borders @unfocused_borders_breeze;
+@define-color insensitive_borders @insensitive_borders_breeze;
+@define-color unfocused_insensitive_borders @unfocused_insensitive_borders_breeze;
+
+@define-color window_bg_color @theme_bg_color_breeze;
+@define-color window_fg_color @theme_fg_color_breeze;
+@define-color view_bg_color @content_view_bg_breeze;
+@define-color view_fg_color @theme_fg_color_breeze;
+@define-color view_text_color @theme_text_color_breeze;
+
+/* --- Cores de Headerbar/Titlebar --- */
+@define-color headerbar_bg_color @theme_header_background_breeze;
+@define-color headerbar_fg_color @theme_header_foreground_breeze;
+@define-color headerbar_border_color @borders;
+@define-color headerbar_backdrop_color @theme_header_background_backdrop_breeze;
+@define-color headerbar_light_color @theme_header_background_light_breeze;
+@define-color headerbar_backdrop_fg_color @theme_header_foreground_backdrop_breeze;
+@define-color headerbar_insensitive_fg_color @theme_header_foreground_insensitive_breeze;
+@define-color headerbar_insensitive_backdrop_fg_color @theme_header_foreground_insensitive_backdrop_breeze;
+
+@define-color titlebar_bg_color @theme_titlebar_background_breeze;
+@define-color titlebar_fg_color @theme_titlebar_foreground_breeze;
+@define-color titlebar_backdrop_color @theme_titlebar_background_backdrop_breeze;
+@define-color titlebar_light_color @theme_titlebar_background_light_breeze;
+@define-color titlebar_backdrop_fg_color @theme_titlebar_foreground_backdrop_breeze;
+@define-color titlebar_insensitive_fg_color @theme_titlebar_foreground_insensitive_breeze;
+@define-color titlebar_insensitive_backdrop_fg_color @theme_titlebar_foreground_insensitive_backdrop_breeze;
+
+/* --- Cor de Destaque (Accent) --- */
+@define-color accent_color @theme_button_decoration_focus_breeze;
+@define-color accent_bg_color @theme_button_decoration_focus_breeze;
+@define-color accent_fg_color rgba(0, 0, 0, 1.00);
+@define-color accent_backdrop_color @theme_button_decoration_focus_backdrop_breeze;
+@define-color accent_insensitive_color @theme_button_decoration_focus_insensitive_breeze;
+@define-color accent_insensitive_backdrop_color @theme_button_decoration_focus_backdrop_insensitive_breeze;
+
+/* --- Cores de Seleção --- */
+@define-color selected_bg_color @theme_selected_bg_color_breeze;
+@define-color selected_fg_color @theme_selected_fg_color_breeze;
+@define-color hovering_selected_bg_color @theme_hovering_selected_bg_color_breeze;
+@define-color unfocused_selected_bg_color @theme_unfocused_selected_bg_color_breeze;
+@define-color unfocused_selected_bg_color_alt @theme_unfocused_selected_bg_color_alt_breeze;
+@define-color unfocused_selected_fg_color @theme_unfocused_selected_fg_color_breeze;
+@define-color insensitive_selected_bg_color @insensitive_selected_bg_color_breeze;
+@define-color insensitive_selected_fg_color @insensitive_selected_fg_color_breeze;
+@define-color insensitive_unfocused_selected_bg_color @insensitive_unfocused_selected_bg_color_breeze;
+@define-color insensitive_unfocused_selected_fg_color @insensitive_unfocused_selected_fg_color_breeze;
+
+/* --- Cores de Hover/Decoração --- */
+@define-color hover_decoration_color @theme_button_decoration_hover_breeze;
+@define-color hover_decoration_backdrop_color @theme_button_decoration_hover_backdrop_breeze;
+@define-color hover_decoration_insensitive_color @theme_button_decoration_hover_insensitive_breeze;
+@define-color hover_decoration_insensitive_backdrop_color @theme_button_decoration_hover_backdrop_insensitive_breeze;
+@define-color view_active_decoration_color @theme_view_active_decoration_color_breeze;
+@define-color view_hover_decoration_color @theme_view_hover_decoration_color_breeze;
+
+/* --- Cores de Botão --- */
+@define-color button_bg_color @theme_button_background_normal_breeze;
+@define-color button_backdrop_color @theme_button_background_backdrop_breeze;
+@define-color button_insensitive_color @theme_button_background_insensitive_breeze;
+@define-color button_insensitive_backdrop_color @theme_button_background_backdrop_insensitive_breeze;
+@define-color button_fg_color @theme_button_foreground_normal_breeze;
+@define-color button_active_fg_color @theme_button_foreground_active_breeze;
+@define-color button_active_backdrop_fg_color @theme_button_foreground_active_backdrop_breeze;
+@define-color button_backdrop_fg_color @theme_button_foreground_backdrop_breeze;
+@define-color button_insensitive_fg_color @theme_button_foreground_insensitive_breeze;
+@define-color button_backdrop_insensitive_fg_color @theme_button_foreground_backdrop_insensitive_breeze;
+@define-color button_active_insensitive_fg_color @theme_button_foreground_active_insensitive_breeze;
+@define-color button_active_backdrop_insensitive_fg_color @theme_button_foreground_active_backdrop_insensitive_breeze;
+
+/* --- Cores de Sidebar --- */
+@define-color sidebar_bg_color @content_view_bg_breeze;
+@define-color sidebar_fg_color @theme_fg_color_breeze;
+@define-color sidebar_shade_color rgba(0, 0, 0, 0.08);
+@define-color sidebar_backdrop_color @content_view_bg_breeze;
+
+@define-color secondary_sidebar_bg_color @content_view_bg_breeze;
+@define-color secondary_sidebar_fg_color @theme_fg_color_breeze;
+@define-color secondary_sidebar_shade_color rgba(0, 0, 0, 0.08);
+@define-color secondary_sidebar_backdrop_color @content_view_bg_breeze;
+
+/* --- Cores de Cards e Thumbnails --- */
+@define-color card_bg_color @theme_base_color_breeze;
+@define-color card_fg_color @theme_fg_color_breeze;
+@define-color thumbnail_bg_color @theme_base_color_breeze;
+@define-color thumbnail_fg_color @theme_fg_color_breeze;
+
+/* --- Cores de Diálogos e Popovers --- */
+@define-color dialog_bg_color @theme_base_color_breeze;
+@define-color dialog_fg_color @theme_fg_color_breeze;
+@define-color popover_bg_color @theme_base_color_breeze;
+@define-color popover_fg_color @theme_fg_color_breeze;
+
+/* --- Cores de Tooltip --- */
+@define-color tooltip_bg_color @tooltip_background_breeze;
+@define-color tooltip_fg_color @tooltip_text_breeze;
+@define-color tooltip_border_color @tooltip_border_breeze;
+
+/* --- Cores de Links --- */
+@define-color link_color @link_color_breeze;
+@define-color link_visited_color @link_visited_color_breeze;
+
+/* --- Cores Utilitárias --- */
+@define-color shade_color rgba(0, 0, 0, 0.12);
+@define-color scrollbar_outline_color @theme_bg_color_breeze;
+
+/* --- Estados Insensitive (Desativado) --- */
+@define-color insensitive_bg_color @insensitive_bg_color_breeze;
+@define-color insensitive_fg_color @insensitive_fg_color_breeze;
+@define-color insensitive_base_color @insensitive_base_color_breeze;
+@define-color insensitive_base_fg_color @insensitive_base_fg_color_breeze;
+@define-color insensitive_unfocused_bg_color @insensitive_unfocused_bg_color_breeze;
+@define-color insensitive_unfocused_fg_color @insensitive_unfocused_fg_color_breeze;
+
+/* --- Estados Unfocused (Sem Foco) --- */
+@define-color unfocused_bg_color @theme_unfocused_bg_color_breeze;
+@define-color unfocused_fg_color @theme_unfocused_fg_color_breeze;
+@define-color unfocused_base_color @theme_unfocused_base_color_breeze;
+@define-color unfocused_text_color @theme_unfocused_text_color_breeze;
+@define-color unfocused_view_bg_color @theme_unfocused_view_bg_color_breeze;
+@define-color unfocused_view_text_color @theme_unfocused_view_text_color_breeze;
+
+/* --- Cores de Estado (Erro, Aviso, Sucesso) --- */
+@define-color destructive_color @error_color_breeze;
+@define-color destructive_bg_color @error_color_backdrop_breeze;
+@define-color destructive_fg_color rgba(0, 0, 0, 1.00);
+
+@define-color warning_color @warning_color_breeze;
+@define-color warning_bg_color @warning_color_backdrop_breeze;
+@define-color warning_fg_color rgba(0, 0, 0, 1.00);
+@define-color warning_insensitive_color @warning_color_insensitive_breeze;
+@define-color warning_insensitive_backdrop_color @warning_color_insensitive_backdrop_breeze;
+
+@define-color success_color @success_color_breeze;
+@define-color success_bg_color @success_color_backdrop_breeze;
+@define-color success_fg_color rgba(0, 0, 0, 1.00);
+@define-color success_insensitive_color @success_color_insensitive_breeze;
+@define-color success_insensitive_backdrop_color @success_color_insensitive_backdrop_breeze;
+
+@define-color error_color @error_color_breeze;
+@define-color error_bg_color @error_color_backdrop_breeze;
+@define-color error_fg_color rgba(0, 0, 0, 1.00);
+@define-color error_insensitive_color @error_color_insensitive_breeze;
+@define-color error_insensitive_backdrop_color @error_color_insensitive_backdrop_breeze;
+
+
+/* ============================================
+   3. VARIÁVEIS CSS GLOBAIS (:root)
+   ============================================
+   
+   Variáveis CSS padrão (--var-name) usadas em todo o tema.
+   Podem ser referenciadas com var(--var-name).
+*/
+
+:root {
+  /* Mapeamento de cores GTK para variáveis CSS */
+  --borders: @borders;
+  --sidebar-border-color: color-mix(in srgb, var(--borders) 30%, transparent);
+  --card-shade-color: color-mix(in srgb, var(--borders) 30%, transparent);
+  --accent-bg-color: @accent_color;
+  --headerbar-bg-color: @headerbar_bg_color;
+  --headerbar-fg-color: @headerbar_fg_color;
+
+  /* Padronização Breeze */
+  --breeze-border-color: rgba(0, 0, 0, 0.15);
+  /* Cor base de borda sutil */
+  --breeze-highlight-color: @accent_color;
+  /* Azul Breeze para destaques */
+  --breeze-border-radius: var(--global-radius);
+  /* Raio padrão Breeze */
+
+  /* Valores padrão globais */
+  --global-radius: 6px;
+  /* Arredondamento padrão de cantos */
+  --border-width: 1px;
+  /* Espessura padrão de bordas */
+}
+
+
+/* ============================================
+   4. REGRAS GLOBAIS
+   ============================================
+   
+   Aplica arredondamento de 6px a TODOS os elementos.
+   Esta regra é sobrescrita por regras mais específicas
+   que aparecem depois no arquivo.
+*/
+
+* {
+  border-radius: var(--global-radius);
+}
+
+
+/* ============================================
+   5. EXCEÇÕES DE FORMA
+   ============================================
+   
+   Elementos que precisam de formatos específicos
+   diferentes do arredondamento padrão.
+*/
+
+/* Checkboxes e Radios - Devem ser circulares */
+check,
+radio {
+  min-width: 18px;
+  min-height: 18px;
+  border-radius: 50%;
+  /* Círculo perfeito */
+}
+
+/* Sliders e Scrollbars - Formato pílula/cápsula */
+scale,
+scale trough,
+scale slider,
+scrollbar slider {
+  border-radius: 9999px;
+  /* Valor alto = pílula */
+}
+
+scale slider {
+  min-width: 20px;
+  min-height: 20px;
+}
+
+/* ============================================
+   6. BOTÕES (ESTILO BREEZE)
+   ============================================
+   
+   Estilos de botão inspirados no Breeze-GTK do KDE.
+   Inclui estados: normal, hover, active, disabled, focus.
+*/
+
+/* Estado Normal */
+button {
+  min-height: 24px;
+  padding: 4px 8px;
+  border: 1px solid alpha(@borders, 0.5);
+  border-radius: var(--global-radius);
+  background-color: @theme_base_color_breeze;
+  color: @theme_fg_color_breeze;
+  transition: background-color 200ms ease, border-color 200ms ease;
+  font-weight: normal;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.1);
+}
+
+/* Estado Hover (mouse sobre o botão) - apenas borda azul */
+button:hover {
+  border: 1px solid @accent_color;
+}
+
+/* Estado Ativo (pressionado ou marcado) */
+button:active,
+button:checked {
+  background-color: alpha(@accent_bg_color, 0.3);
+  color: shade(@accent_color, 0.7);
+  border-color: @accent_color;
+}
+
+/* Botão de Ação Sugerida (botão principal/primário) */
+button.suggested-action {
+  background-color: @accent_bg_color;
+  color: @accent_fg_color;
+  border-color: shade(@accent_bg_color, 0.85);
+}
+
+button.suggested-action:hover {
+  background-color: shade(@accent_bg_color, 1.1);
+  /* Mais claro */
+  border-color: @accent_color;
+}
+
+/* Estado Desativado */
+button:disabled {
+  background-color: alpha(@theme_bg_color_breeze, 0.5);
+  color: alpha(@theme_fg_color_breeze, 0.4);
+  /* Texto esmaecido */
+  border-color: alpha(@borders, 0.5);
+  box-shadow: none;
+}
+
+/* Foco de Teclado (navegação por Tab) */
+button:focus {
+  outline: none;
+  border-color: @accent_color;
+  /* Indica foco com borda azul */
+}
+
+
+/* ============================================
+   7. PAINÉIS, LISTAS E WIDGETS GENÉRICOS
+   ============================================
+   
+   Bordas sutis para elementos de container.
+*/
+
+.boxed-list,
+entry,
+toolbar,
+listview,
+flowbox {
+  /* Container sem borda, quem desenha agora são as rows internas */
+  border: none;
+  background-color: transparent;
+}
+
+
+
+/* Padronização de altura para cabeçalhos (Headerbar) */
+headerbar,
+viewport {
+  border-radius: 0;
+}
+
+headerbar {
+  min-height: 28px;
+  max-height: 28px;
+  padding: 4px;
+  /* Padding vertical solicitado pelo usuário */
+  margin: 0px;
+  border: none;
+  border-bottom: 1px solid alpha(@borders, 0.5);
+}
+
+/* Remove espaçamentos internos que aumentam a altura do headerbar */
+headerbar>windowhandle>box,
+headerbar>box {
+  margin-top: 0;
+  margin-bottom: 0;
+  padding-top: 0;
+  padding-bottom: 0;
+}
+
+
+/* ============================================
+   8. EXCLUSÕES (ELEMENTOS SEM BORDAS/FUNDOS)
+   ============================================
+   
+   Botões especiais que devem ser transparentes:
+   - Botões de headerbar (fechar, minimizar, etc.)
+   - Checkbuttons e radiobuttons
+   - Botões flat e circulares
+*/
+
+checkbutton,
+radiobutton,
+button.circular,
+button.flat,
+windowcontrols button,
+headerbar button,
+.titlebar button {
+  border: 1px solid transparent;
+  box-shadow: none;
+  background-color: transparent;
+  padding: 1px 4px;
+  /* Reduzido para caber nos 18px de conteúdo */
+  margin: 0 2px;
+  /* Margem para evitar bordas "comidas" entre botões adjacentes */
+  min-height: 18px;
+  /* 18px + 2px de bordas = 20px totais */
+  max-height: 18px;
+  min-width: 28px;
+}
+
+/* Prevenir bordas visíveis no active e foco dos botões CSD */
+windowcontrols button:active,
+headerbar button:active,
+.titlebar button:active,
+windowcontrols button:focus,
+headerbar button:focus,
+.titlebar button:focus,
+windowcontrols button:focus-visible,
+headerbar button:focus-visible,
+.titlebar button:focus-visible {
+  border-color: transparent;
+  box-shadow: none;
+  outline: none;
+}
+
+/* Feedback de hover - Borda azul e fundo transparente */
+windowcontrols button:hover,
+headerbar button:hover,
+.titlebar button:hover {
+  border-color: @accent_color;
+  background-color: transparent;
+}
+
+/* Feedback de fundo no active */
+windowcontrols button:active,
+headerbar button:active,
+.titlebar button:active {
+  background-color: alpha(@theme_fg_color_breeze, 0.2);
+}
+
+
+/* ============================================
+   9. ESTILOS CONDICIONAIS
+   ============================================
+   
+   Estilos que só se aplicam em estados específicos
+   (selecionado, marcado, hover, etc.)
+*/
+
+/* Abas e Toggle Buttons quando marcados */
+tab:checked,
+.linked button:checked,
+button.toggle:checked {
+  background-color: alpha(@accent_bg_color, 0.2);
+  color: @theme_fg_color_breeze;
+  border: 1px solid @accent_color;
+  margin: 0;
+  /* Botões vinculados não devem ter margem entre si */
+}
+
+/* Tratamento para botões agrupados para evitar bordas "comidas" ou duplas */
+.linked button {
+  margin: 0;
+  border-right-width: 0;
+}
+
+.linked button:last-child {
+  border-right-width: 1px;
+}
+
+.linked button:hover,
+.linked button:checked {
+  border-width: 1px;
+  /* Restaura borda total no hover/active para o efeito azul aparecer */
+  margin-right: -1px;
+  /* Puxa o vizinho para não "comer" a borda */
+}
+
+/* View Switcher e Stack Switcher - Hover com borda azul e sem fundo */
+viewswitcher button,
+stackswitcher button {
+  border: 1px solid transparent;
+}
+
+viewswitcher button:hover,
+stackswitcher button:hover {
+  background-color: transparent;
+  border-color: @accent_color;
+}
+
+
+/* ============================================
+   10. SELEÇÃO E FOCO (ESTILO BREEZE)
+   ============================================
+   
+   Estilos para itens selecionados em listas,
+   inspirados no visual do Breeze-GTK.
+*/
+
+/* Estado base de rows - Restaurado com colapso de borda */
+row,
+listitem,
+treeview.view {
+  border: 1px solid alpha(@borders, 0.5);
+  border-radius: var(--global-radius);
+  margin-top: -1px;
+  /* Tenta colapsar bordas adjacentes para evitar duplicação */
+}
+
+/* --- ESTILOS DE LISTA (SIMPLIFICADO) --- */
+
+/* 1. Container - Invisível */
+list,
+listview,
+.boxed-list {
+  background-color: transparent;
+  border: none;
+  box-shadow: none;
+}
+
+/* 2. Itens - Cards */
+list>row,
+listview>listitem,
+.boxed-list>row {
+  /* Espaçamento */
+  margin: 3px 0;
+  padding: 6px;
+
+  /* Borda Visível */
+  border: 1px solid @borders;
+  /* Cor definida no tema, visível no escuro */
+  border-radius: 6px;
+
+  /* Fundo */
+  background-color: @theme_base_color_breeze;
+  color: @theme_fg_color_breeze;
+
+  /* Corrige vazamento de conteúdo (Expander com área extra) */
+  overflow: hidden;
+  background-clip: padding-box;
+}
+
+/* 3. Seleção */
+list>row:selected,
+listview>listitem:selected,
+.boxed-list>row:selected {
+  border-color: @accent_color;
+  background-color: alpha(@accent_bg_color, 0.3);
+  outline: 1px solid @accent_color;
+}
+
+/* 4. Radius Inherit */
+list>row>*,
+listview>listitem>*,
+.boxed-list>row>* {
+  border-radius: inherit;
+}
+
+/* 5. FIX FINAL: Reset Agressivo para Lists/Rows Aninhadas (Expander) */
+
+/* Reseta o container da lista aninhada (GtkListBox dentro de row) */
+row>list,
+row>listview,
+row>.boxed-list,
+.expander list,
+list list {
+  margin: 0 !important;
+  padding: 0 !important;
+  border: none !important;
+  background: none !important;
+  box-shadow: none !important;
+}
+
+/* Reseta as rows internas para serem planas e integradas */
+row>list>row,
+row>listview>listitem,
+list list>row,
+.expander list>row,
+/* Cobre casos de revealer/box intermediários */
+row>*>list>row,
+list>row>*>list>row {
+  /* Remove estilo card */
+  margin: 0 !important;
+  padding: 0 !important;
+  /* Remove padding também */
+
+  border-radius: 0 !important;
+  border: none !important;
+  border-top: 1px solid alpha(@borders, 0.15) !important;
+  /* Separador superior */
+  border-bottom: none !important;
+
+  /* Fundo totalmente transparente */
+  background-color: transparent !important;
+  background-image: none !important;
+
+  /* Reseta altura/sombra */
+  min-height: 24px !important;
+  box-shadow: none !important;
+}
+
+/* Remove a ultima borda para não duplicar com a borda do pai */
+row>list>row:last-child,
+list list>row:last-child {
+  border-bottom: none !important;
+}
+
+/* Remove borda do último item aninhado para não duelar com o pai */
+list list>row:last-child,
+row list>row:last-child {
+  border-bottom: none !important;
+}
+
+/* SELEÇÃO EM LISTAS - Força borda sólida azul completa */
+list>row:selected,
+listview>listitem:selected {
+  border: 1px solid @accent_color !important;
+  background-color: alpha(@accent_bg_color, 0.3) !important;
+  outline: 1px solid @accent_color !important;
+  /* Reforço visual */
+  outline-offset: -1px;
+  /* Joga o outline para dentro */
+  z-index: 10 !important;
+  /* Garante que fique acima de tudo */
+}
+
+/* ... (linhas intermediárias mantidas, apenas substituindo o bloco row e o :backdrop abaixo) ... */
+
+/* --- BACKDROP (JANELAS EM SEGUNDO PLANO) --- */
+:backdrop {
+  border-color: alpha(@borders, 0.4);
+  /* Mantém visibilidade suave no backdrop */
+}
+
+/* Listas e Tabelas - Itens Selecionados (fundo azul translúcido + borda azul sólida) */
+row:selected,
+listitem:selected,
+treeview.view:selected {
+  background-color: alpha(@accent_bg_color, 0.3);
+  color: @theme_fg_color_breeze;
+  border: 1px solid @accent_color;
+  border-radius: var(--global-radius);
+}
+
+/* Seleção com Foco (mais destaque) */
+row:selected:focus,
+listitem:selected:focus,
+treeview.view:selected:focus {
+  background-color: alpha(@accent_bg_color, 0.4);
+  border: 1px solid @accent_color;
+}
+
+/* Seleção SEM Foco (mais suave - unfocused/backdrop) */
+row:selected:not(:focus),
+listitem:selected:not(:focus),
+treeview.view:selected:not(:focus) {
+  background-color: alpha(@accent_bg_color, 0.15);
+  border: 1px solid alpha(@accent_color, 0.5);
+}
+
+/* Menus Popover - Estados foram movidos para a seção 12. POPOVERS E MENUS */
+
+
+
+
+/* ============================================
+   11. SWITCHES (BOTÕES ON/OFF)
+   ============================================
+   
+   Estilo moderno para switches com slider
+   circular sobrepondo a trilha fina.
+*/
+
+switch {
+  margin: 2px;
+  font-weight: bold;
+  font-size: smaller;
+  border: 1px solid alpha(@borders, 0.5);
+  border-radius: 12px;
+  /* Formato pílula */
+  color: transparent;
+  /* Esconde texto ON/OFF */
+  background-color: alpha(@theme_fg_color_breeze, 0.05);
+  text-shadow: none;
+  min-height: 12px;
+  /* Trilha fina */
+  min-width: 42px;
+  padding: 0;
+}
+
+switch:disabled {
+  background-color: alpha(@theme_fg_color_breeze, 0.03);
+}
+
+switch:checked {
+  background-color: alpha(@accent_bg_color, 0.333);
+  border-color: @accent_color;
+  /* Borda azul quando ON */
+}
+
+switch:checked:disabled {
+  background-color: alpha(@accent_bg_color, 0.222);
+  border-color: alpha(@accent_color, 0.777);
+}
+
+/* Slider (bolinha do switch) */
+switch slider {
+  min-width: 24px;
+  min-height: 24px;
+  margin: -6px;
+  /* Centraliza slider de 24px na trilha de 12px */
+  border: 1px solid alpha(@borders, 0.75);
+  border-radius: 50%;
+  /* Círculo perfeito */
+  background-color: @card_bg_color;
+  box-shadow: 1px 1px 1px rgba(0, 0, 0, 0.125);
+}
+
+/* Posicionamento do slider (LTR) */
+switch:checked slider {
+  margin-left: 1px;
+  /* Move para direita quando ON */
+}
+
+switch:not(:checked) slider {
+  margin-right: 1px;
+  /* Move para esquerda quando OFF */
+}
+
+/* Estados do slider */
+switch:hover slider {
+  border-color: @accent_color;
+}
+
+switch:focus slider {
+  border-color: @accent_color;
+}
+
+switch:disabled slider {
+  box-shadow: none;
+  color: alpha(@theme_fg_color_breeze, 0.5);
+  border-color: alpha(@borders, 0.5);
+  background-color: alpha(@card_bg_color, 0.5);
+}
+
+
+/* ============================================
+   12. DECORAÇÕES DE JANELA E SOMBRAS
+   ============================================
+   
+   Estilos para janelas CSD (Client-Side Decoration)
+   gerenciadas pelo GTK ao invés do compositor.
+*/
+
+/* Janelas Normais - Libadwaita já desenha as bordas */
+window.csd,
+window.solid-csd,
+window.dialog,
+window.messagedialog,
+window.about,
+window.background {
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25);
+  /* Sombra mais marcada para profundidade */
+  margin: 0px;
+  border: 1px solid alpha(@borders, 0.5);
+  border-radius: var(--global-radius);
+}
+
+/* Janelas Maximizadas/Tela Cheia - Sem decorações */
+window.maximized,
+window.fullscreen,
+window.tiled {
+  border: none;
+  border-radius: 0;
+  box-shadow: none;
+}
+
+/* Remove bordas internas desnecessárias */
+window.csd>*,
+window.solid-csd>*,
+window.dialog>*,
+window.messagedialog>* {
+  border: none;
+}
+
+/* Elemento de decoração externa */
+decoration {
+  border-radius: var(--global-radius);
+  border: 1px solid alpha(@borders, 0.5);
+}
+
+/* --- BACKDROP (JANELAS EM SEGUNDO PLANO) --- */
+:backdrop {
+  border-color: alpha(@borders, 0.4);
+}
+
+/* --- CONTROLES DE JANELA --- */
+windowcontrols button image:not(:hover),
+windowcontrols button image:hover {
+  background-color: transparent;
+}
+
+
+
+/* ============================================
+   12. POPOVERS E MENUS
+   ============================================
+*/
+
+popover.menu button,
+popover.menu modelbutton,
+popover menuitem,
+popover row {
+  border: 1px solid transparent;
+  border-radius: var(--global-radius);
+}
+
+/* Item focado/selecionado ao abrir menu (fundo + borda azul) */
+popover.menu button:focus,
+popover.menu button:focus-visible,
+popover.menu modelbutton:focus,
+popover.menu modelbutton:focus-visible,
+popover menuitem:focus,
+popover menuitem:focus-visible,
+popover row:focus,
+popover row:focus-visible,
+popover.menu button:checked,
+popover.menu modelbutton:checked,
+popover menuitem:checked {
+  background-color: alpha(@accent_bg_color, 0.3);
+  color: @theme_fg_color_breeze;
+  border: 1px solid @accent_color;
+}
+
+popover.menu button:active,
+popover.menu modelbutton:active,
+popover menuitem:active {
+  background-color: alpha(@accent_bg_color, 0.3);
+  color: @theme_fg_color_breeze;
+  border: 1px solid @accent_color;
+}
+
+/* Hover em menus - APENAS borda azul (sem fundo) */
+popover.menu button:hover,
+popover.menu modelbutton:hover,
+popover menuitem:hover,
+popover row:hover {
+  border: 1px solid @accent_color;
+}
+
+popover>contents {
+  margin: 0;
+  border: 1px solid alpha(@borders, 0.5);
+  box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2);
+}
+
+/* Remove setas dos popovers */
+popover>arrow {
+  background-color: transparent;
+  border: none;
+  box-shadow: none;
+  -gtk-icon-source: none;
+}
+
+/* Esconde setas em submenus */
+popover.menu button>image.arrow {
+  opacity: 0;
+  -gtk-icon-transform: scale(0);
+}
+
+
+
+
+
+
+
+
+/* ============================================
+   13. CORREÇÕES ESPECÍFICAS POR APLICATIVO
+   ============================================
+   
+   Ajustes para aplicativos específicos que
+   precisam de tratamento especial.
+*/
+
+/* --- Chromium / Chrome --- */
+window.background.chromium {
+  background-color: @view_bg_color;
+}
+
+window.background.chromium headerbar.titlebar button.titlebutton {
+  border: 1px solid transparent;
+}
+
+window.background.chromium headerbar.titlebar button.titlebutton {
+  background-image: none;
+}
+
+window.background.chromium button {
+  border-style: solid;
+  border-width: 1px;
+  border-color: @accent_color;
+}
+
+window.background.chromium>textview.view {
+  background-color: @view_bg_color;
+}
+
+window.background.chromium>searchbar {
+  border-color: @accent_color;
+}
+
+/* --- Folio --- */
+toolbarview>box>box:last-child>headerbar {
+  background: none;
+}
+
+
+/* ============================================
+   14. SIDEBARS/PAINÉIS - REGRAS FINAIS
+   ============================================
+   
+   IMPORTANTE: Estas regras estão NO FINAL do arquivo
+   para ter MAIOR PRECEDÊNCIA na cascata CSS.
+   
+   Isso garante que sidebars tenham border-radius: 0
+   mesmo com a regra global * { border-radius: var(--global-radius) }.
+*/
+
+/* Reset de border-radius e box-shadow na sidebar */
+/* Reset de border-radius e box-shadow na sidebar */
+.navigation-sidebar,
+.navigation-sidebar>*,
+.sidebar,
+.sidebar>*,
+stacksidebar,
+stacksidebar>*,
+box.sidebar,
+box.sidebar>* {
+  border-radius: 0 !important;
+  box-shadow: none !important;
+}
+
+/* Bordas do container da sidebar (Totalmente transparente para evitar borda dupla) */
+.navigation-sidebar,
+.sidebar {
+  border: 1px solid transparent;
+}
+
+/* Remove separadores que podem causar bordas duplas na junção */
+separator {
+  background: none;
+  border: none;
+  min-width: 0;
+  min-height: 0;
+}
+
+/* Alinhamento de cabeçalho da sidebar com a headerbar principal */
+.sidebar>box.header,
+.navigation-sidebar>box.header,
+stacksidebar>box.header,
+.sidebar header,
+.navigation-sidebar header,
+/* Garante que headerbars reais dentro de sidebars também sejam quadradas */
+.sidebar headerbar,
+.navigation-sidebar headerbar,
+box.sidebar headerbar {
+  min-height: 46px;
+  max-height: 46px;
+  padding: 0;
+  margin: 0;
+  border-radius: 0 !important;
+  border-bottom: 1px solid alpha(@borders, 0.7);
+}
+
+/* Rows da sidebar - borda transparente uniforme de 1px */
+.sidebar row,
+.navigation-sidebar row {
+  border: 1px solid transparent;
+  border-radius: var(--global-radius);
+  padding-top: 2px;
+  padding-bottom: 2px;
+}
+
+/* Rows selecionadas na sidebar - fundo azul translúcido + borda azul */
+.sidebar row:selected,
+.navigation-sidebar row:selected {
+  background-color: alpha(@accent_bg_color, 0.3);
+  color: @theme_fg_color_breeze;
+  border: 1px solid @accent_color;
+  border-radius: var(--global-radius);
+}
+
+/* Rows com hover na sidebar - APENAS borda azul (sem fundo) */
+.sidebar row:hover:not(:selected),
+.navigation-sidebar row:hover:not(:selected) {
+  background-color: transparent;
+  border: 1px solid @accent_color;
+  border-radius: var(--global-radius);
+}
+
+/* ===================================================================
+   DECORAÇÕES DE JANELA PERSONALIZADAS (BREEZE)
+   Força o uso de ícones SVG locais sobre o tema do sistema e Libadwaita
+   =================================================================== */
+
+/* 1. SELETORES GLOBAIS DE CONTROLES DE JANELA */
+windowcontrols button,
+headerbar button.titlebutton,
+.titlebar button.titlebutton {
+  background-color: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+  outline: none !important;
+  -gtk-icon-shadow: none !important;
+  min-width: 24px !important;
+  min-height: 24px !important;
+  max-width: 24px !important;
+  max-height: 24px !important;
+  padding: 0 !important;
+  margin: 0 2px !important;
+  background-repeat: no-repeat !important;
+  background-position: center !important;
+  background-size: 16px 16px !important;
+  -gtk-icon-source: none !important;
+  color: transparent !important;
+}
+
+/* 2. OCULTAR WIDGETS INTERNOS (ÍCONE PADRÃO) */
+windowcontrols button>image,
+windowcontrols button>stack,
+headerbar button.titlebutton>image,
+headerbar button.titlebutton>stack {
+  opacity: 0 !important;
+  -gtk-icon-source: none !important;
+  width: 0 !important;
+  height: 0 !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  border: none !important;
+}
+
+/* 3. DEFINIÇÃO DOS ÍCONES (CAMINHOS ABSOLUTOS) */
+
+/* FECHAR */
+windowcontrols button.close,
+headerbar button.titlebutton.close,
+.titlebar button.titlebutton.close {
+  background-image: url("/home/ivanilton/.config/gtk-4.0/assets/close-normal.svg") !important;
+}
+
+windowcontrols button.close:hover,
+headerbar button.titlebutton.close:hover,
+.titlebar button.titlebutton.close:hover {
+  background-image: url("/home/ivanilton/.config/gtk-4.0/assets/close-hover.svg") !important;
+  background-color: transparent !important;
+}
+
+windowcontrols button.close:active,
+headerbar button.titlebutton.close:active,
+.titlebar button.titlebutton.close:active {
+  background-image: url("/home/ivanilton/.config/gtk-4.0/assets/close-active.svg") !important;
+}
+
+windowcontrols button.close:backdrop,
+headerbar button.titlebutton.close:backdrop,
+.titlebar button.titlebutton.close:backdrop {
+  background-image: url("/home/ivanilton/.config/gtk-4.0/assets/close-backdrop-normal.svg") !important;
+}
+
+/* MAXIMIZAR */
+windowcontrols button.maximize,
+headerbar button.titlebutton.maximize,
+.titlebar button.titlebutton.maximize {
+  background-image: url("/home/ivanilton/.config/gtk-4.0/assets/maximize-normal.svg") !important;
+}
+
+windowcontrols button.maximize:hover,
+headerbar button.titlebutton.maximize:hover,
+.titlebar button.titlebutton.maximize:hover {
+  background-image: url("/home/ivanilton/.config/gtk-4.0/assets/maximize-hover.svg") !important;
+}
+
+windowcontrols button.maximize:active,
+headerbar button.titlebutton.maximize:active,
+.titlebar button.titlebutton.maximize:active {
+  background-image: url("/home/ivanilton/.config/gtk-4.0/assets/maximize-active.svg") !important;
+}
+
+windowcontrols button.maximize:backdrop,
+headerbar button.titlebutton.maximize:backdrop,
+.titlebar button.titlebutton.maximize:backdrop {
+  background-image: url("/home/ivanilton/.config/gtk-4.0/assets/maximize-backdrop-normal.svg") !important;
+}
+
+/* RESTAURAR */
+.maximized windowcontrols button.maximize,
+.maximized headerbar button.titlebutton.maximize,
+.maximized .titlebar button.titlebutton.maximize {
+  background-image: url("/home/ivanilton/.config/gtk-4.0/assets/maximized-normal.svg") !important;
+}
+
+.maximized windowcontrols button.maximize:hover,
+.maximized headerbar button.titlebutton.maximize:hover,
+.maximized .titlebar button.titlebutton.maximize:hover {
+  background-image: url("/home/ivanilton/.config/gtk-4.0/assets/maximized-hover.svg") !important;
+}
+
+.maximized windowcontrols button.maximize:active,
+.maximized headerbar button.titlebutton.maximize:active,
+.maximized .titlebar button.titlebutton.maximize:active {
+  background-image: url("/home/ivanilton/.config/gtk-4.0/assets/maximized-active.svg") !important;
+}
+
+/* MINIMIZAR */
+windowcontrols button.minimize,
+headerbar button.titlebutton.minimize,
+.titlebar button.titlebutton.minimize {
+  background-image: url("/home/ivanilton/.config/gtk-4.0/assets/minimize-normal.svg") !important;
+}
+
+windowcontrols button.minimize:hover,
+headerbar button.titlebutton.minimize:hover,
+.titlebar button.titlebutton.minimize:hover {
+  background-image: url("/home/ivanilton/.config/gtk-4.0/assets/minimize-hover.svg") !important;
+}
+
+windowcontrols button.minimize:active,
+headerbar button.titlebutton.minimize:active,
+.titlebar button.titlebutton.minimize:active {
+  background-image: url("/home/ivanilton/.config/gtk-4.0/assets/minimize-active.svg") !important;
+}
+
+windowcontrols button.minimize:backdrop,
+headerbar button.titlebutton.minimize:backdrop,
+.titlebar button.titlebutton.minimize:backdrop {
+  background-image: url("/home/ivanilton/.config/gtk-4.0/assets/minimize-backdrop-normal.svg") !important;
+}
